@@ -43,7 +43,7 @@ jobs:
         run: |
           for elf in build/*/dfm17.elf; do
             variant=$(basename "$(dirname "$elf")")
-            v=$(strings -a "build/$variant/dfm17.bin" | grep -m1 '^DFMFW ' || true)
+            v=$(grep -m1 '^DFMFW ' < <(strings -a "build/$variant/dfm17.bin") || true)
             if [ "$v" != "DFMFW $TAG $variant" ]; then
               echo "::error::build/$variant is stamped '$v', expected 'DFMFW $TAG $variant'"
               exit 1
